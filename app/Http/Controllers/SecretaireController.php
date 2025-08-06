@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Secretaire;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreSecretaireRequest;
 
 class SecretaireController extends Controller
 {
@@ -28,7 +29,8 @@ class SecretaireController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $secretaire = Secretaire::create($request->validate());
+        return response()->json(['message'=>'succefuly', 'Secretaire'=>$secretaire]);
     }
 
     /**

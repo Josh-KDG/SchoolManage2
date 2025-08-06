@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Eleves;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreEleveRequest;
+use App\Models\Eleve;
 
 class ElevesController extends Controller
 {
@@ -26,15 +27,16 @@ class ElevesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreEleveRequest $request)
     {
-        //
+        $eleve = Eleve::create($request->validate());
+        return response()->json(['message'=>'succfuly created', 'Eleve'=>$eleve]);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Eleves $eleves)
+    public function show(Eleve $eleve)
     {
         //
     }
@@ -42,7 +44,7 @@ class ElevesController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Eleves $eleves)
+    public function edit(Eleve $eleve)
     {
         //
     }
@@ -50,7 +52,7 @@ class ElevesController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Eleves $eleves)
+    public function update(Request $request, Eleve $eleve)
     {
         //
     }
@@ -58,7 +60,7 @@ class ElevesController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Eleves $eleves)
+    public function destroy(Eleve $eleve)
     {
         //
     }

@@ -29,7 +29,8 @@ class ClasseController extends Controller
      */
     public function store(StoreClasseRequest  $request)
     {
-        
+        $classe = Classe::create($request->validated());
+        return response()->json(['message'=> 'Classe crééé avec succès', 'classe'=>$classe]);
     }
 
     /**

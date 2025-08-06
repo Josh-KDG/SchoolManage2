@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\YearId;
 use Illuminate\Http\Request;
-
+use App\Http\Requests\StoreYearIdRequest;
 class YearIdController extends Controller
 {
     /**
@@ -26,9 +26,10 @@ class YearIdController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreYearIdRequest $request)
     {
-        //
+        $yearId = YearId::create($request->validate());
+        return response()->json(['message'=>'Year Id is succefuly', 'YeardId'=>$yearId]);
     }
 
     /**

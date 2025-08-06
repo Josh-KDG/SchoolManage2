@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Surveillant;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreSurveillantRequest;
 
 class SurveillantController extends Controller
 {
@@ -26,9 +27,10 @@ class SurveillantController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreSurveillantRequest $request)
     {
-        //
+        $surveillant = Surveillant::create($request->validate());
+        return response()->json(['message'=>'surveillant succefuly created', 'Surveillant'=>$surveillant]);
     }
 
     /**

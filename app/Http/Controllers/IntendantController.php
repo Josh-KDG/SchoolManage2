@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Intendant;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreIntendantRequest;
 
 class IntendantController extends Controller
 {
@@ -28,7 +29,9 @@ class IntendantController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $intendant = Intendant::create($request->validate());
+        return response()->json(['message'=>'Intendant succefuly created', 'Intendant'=>$intendant]);
+    
     }
 
     /**

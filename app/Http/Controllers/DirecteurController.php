@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Directeur;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreDirecteurRequest;
 
 class DirecteurController extends Controller
 {
@@ -26,10 +27,10 @@ class DirecteurController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreDirecteurRequest $request)
     {
-        //
-    }
+        $directeur = Directeur::create($request->validated());
+        return response()->json(['message'=>'Directeur créé avec succès','Directeur'=>$directeur]);    }
 
     /**
      * Display the specified resource.
