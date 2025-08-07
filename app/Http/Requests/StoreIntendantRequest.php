@@ -13,7 +13,9 @@ class StoreIntendantRequest extends FormRequest
     {
         return false;
     }
-
+    protected $fillable = [
+        'Bureau', 'user_id',
+    ];
     /**
      * Get the validation rules that apply to the request.
      *
@@ -22,7 +24,8 @@ class StoreIntendantRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'Bureau' => ['required', 'in:1,2,3'],
+            'user_id' => ['required', 'exists:users,id'],
         ];
     }
 }

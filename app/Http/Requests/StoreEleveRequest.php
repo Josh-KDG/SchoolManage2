@@ -14,6 +14,10 @@ class StoreEleveRequest extends FormRequest
         return true;
     }
 
+    protected $fillable = [
+       'Birthday', 'Sexe', 'user_id',
+        'classe_id',
+    ];
     /**
      * Get the validation rules that apply to the request.
      *
@@ -24,6 +28,9 @@ class StoreEleveRequest extends FormRequest
         return [
             'Birthday'=> ['required', 'date'],
             'Sexe'=> ['required', 'in:Masculin,Feminin'],
+            'user_id' => ['required', 'exists:users,id'],
+            'classe_id' => ['required', 'exists:users,id'],
+
         ];
     }
 }

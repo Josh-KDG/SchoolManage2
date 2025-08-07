@@ -11,8 +11,12 @@ class StoreYearIdRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
+
+    protected $fillable =[
+        'SchooYear','classe_id',
+    ];
 
     /**
      * Get the validation rules that apply to the request.
@@ -22,7 +26,8 @@ class StoreYearIdRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'SchooYear' => 'required|string|max:255',
+            'classe_id' => 'required|exists:classes,id',
         ];
     }
 }

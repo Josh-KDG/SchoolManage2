@@ -11,8 +11,16 @@ class StoreUser extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
+
+
+    protected $fillable = [
+    'name',
+    'email',
+    'rôle',
+    'password',
+];
 
     /**
      * Get the validation rules that apply to the request.
@@ -22,7 +30,10 @@ class StoreUser extends FormRequest
     public function rules(): array
     {
         return [
-            //
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email',
+        'rôle' => 'required|in:Eleve,Directeur,Enseignant,Surveillant,Secretaire',
+        'password' => 'required|min:8|confirmed',
         ];
     }
 }

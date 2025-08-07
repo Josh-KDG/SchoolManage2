@@ -30,7 +30,8 @@ class DirecteurController extends Controller
     public function store(StoreDirecteurRequest $request)
     {
         $directeur = Directeur::create($request->validated());
-        return response()->json(['message'=>'Directeur créé avec succès','Directeur'=>$directeur]);    }
+        return response()->json(['message'=>'Directeur créé avec succès','Directeur'=>$directeur]);
+    }
 
     /**
      * Display the specified resource.
