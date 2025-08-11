@@ -17,6 +17,7 @@ class StoreUser extends FormRequest
 
     protected $fillable = [
     'name',
+    'Prenom',
     'email',
     'rôle',
     'password',

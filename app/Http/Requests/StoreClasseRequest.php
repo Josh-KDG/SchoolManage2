@@ -26,13 +26,15 @@ class StoreClasseRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        return [+
             'Id' => 'required|string|unique:classes,Id|max:255',
-            'NombreEleves' => 'required|integer|min:0',
-            'Module' => 'required|string|max:255',
-            'Programme' => 'required|string|max:255',
-            'Enseignant' => 'required|string|max:255',
             'year_id' => 'required|exists:year_ids,id',
+            'nombre_eleves' => 'required|integer|min:0',
+            'programme' => 'nullable|string',
+            'modules' => 'required|array',
+            'modules.*' => 'exists:modules,id',
+            'enseignants' => 'required|array',
+            'enseignants.*' => 'exists:enseignants,id',
         ];
     }
 }

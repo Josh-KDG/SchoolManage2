@@ -11,10 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('year_ids', function (Blueprint $table) {
+        Schema::create('school_years', function (Blueprint $table) {
             $table->id();
-            $table->string("SchooYear");
-            $table->foreignId('classe_id')->constrained('classes')->onDelete('cascade');
+            $table->string('name'); // Ex : "2024-2025"
+            $table->date('start_date'); // Date de début de l'année scolaire
+            $table->date('end_date');   // Date de fin de l'année scolaire
+            $table->boolean('is_current')->default(false); // Pour marquer l'année en cours
             $table->timestamps();
         });
     }

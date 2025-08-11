@@ -12,14 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('classes', function (Blueprint $table) {
-            $table->String('Id');
-            $table->var('NombreEleves');
-            $table->String('Module');
-            $table->String('Programme');
-            $table->String('Enseignant');
-            $table->foreignId('year_id')->constrained('year_ids')->onDelete('cascade');
-            $table->timestamps();
-        });
+    $table->id(); // clé primaire auto-incrémentée
+    $table->unsignedInteger('nombre_eleves');
+    $table->text('programme')->nullable();
+    $table->foreignId('year_id')->constrained('years')->onDelete('cascade');
+    $table->timestamps();
+});
+
     }
 
     /**
